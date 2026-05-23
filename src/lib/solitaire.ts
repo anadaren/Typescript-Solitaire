@@ -144,8 +144,6 @@ export class Solitaire {
     this.#addCardToFoundation(card);
     tableauPile.pop();
 
-    const flippedCard = this.flipTopTableauCard(tableauPileIndex);
-
     return true;
   }
 

@@ -78,60 +78,6 @@ export class UIManager {
     });
   }
 
-  public createUndoButton(onUndo: () => void): void {
-    const buttonWidth = 45 * SCALE;
-    const buttonHeight = 12 * SCALE;
-
-    // Position in bottom-left corner
-    const x = 55 * SCALE;
-    const y = this.scene.cameras.main.height - buttonHeight * SCALE + 7;
-
-    // Rounded rectangle background
-    const background = this.scene.add.graphics();
-
-    const drawButton = (fillColor: number) => {
-      background.clear();
-
-      // Fill
-      background.fillStyle(fillColor, 1);
-      background.fillRoundedRect(x, y, buttonWidth, buttonHeight, 6);
-
-      // 2px black outline
-      background.lineStyle(2, 0x000000, 1);
-      background.strokeRoundedRect(x, y, buttonWidth, buttonHeight, 6);
-    };
-
-    drawButton(0xffffff);
-
-    // Interactive zone
-    const hitbox = this.scene.add
-      .zone(x, y, buttonWidth, buttonHeight)
-      .setOrigin(0)
-      .setInteractive({ cursor: 'pointer' });
-
-    // Text
-    const FONT_SIZE = 8;
-    const text = this.scene.add
-      .text(x + buttonWidth / 2, y + buttonHeight / 2, 'Undo', {
-        fontSize: `${FONT_SIZE * SCALE}px`,
-        color: '#000000',
-      })
-      .setOrigin(0.5);
-
-    // Hover effects
-    hitbox.on(Phaser.Input.Events.POINTER_OVER, () => {
-      drawButton(0xdddddd);
-    });
-
-    hitbox.on(Phaser.Input.Events.POINTER_OUT, () => {
-      drawButton(0xffffff);
-    });
-
-    hitbox.on(Phaser.Input.Events.POINTER_DOWN, () => {
-      // Implement undo functionality here
-    });
-  }
-
   public createPopupMessage(scene: Phaser.Scene, message: string): void {
     const width = this.scene.cameras.main.width;
     const height = this.scene.cameras.main.height;
