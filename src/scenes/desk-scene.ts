@@ -3,7 +3,7 @@ import { SCENE_KEYS } from './common';
 
 export class DeskScene extends Phaser.Scene {
   constructor() {
-    super({ key: SCENE_KEYS.DESKTOP });
+    super({});
   }
 
   public create(): void {
